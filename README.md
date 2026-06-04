@@ -22,6 +22,11 @@ firmware **1.0x–1.24**.
 > these older plugs require. This tool talks to the plug directly and exposes the
 > energy meter regardless.
 
+> ⚠️ **Security:** the DSP-W215 is end-of-life with serious, unpatchable
+> weaknesses. Run it on an **isolated IoT VLAN with no Internet access** and
+> never expose it to the WAN. This tool is local-only (no cloud). See
+> [docs/security.md](docs/security.md).
+
 ---
 
 ## Installation
@@ -129,6 +134,7 @@ print(plug.read_all())   # {'state': True, 'power_w': 42.0, 'energy_kwh': 13.6, 
 - [Commissioning a new/reset plug](docs/commissioning.md)
 - [Home Assistant integration (MQTT bridge & Energy dashboard)](docs/home-assistant.md)
 - [HNAP protocol notes (reverse-engineered)](docs/protocol.md)
+- [Security & safe deployment](docs/security.md)
 - [Troubleshooting](docs/troubleshooting.md)
 
 ## License
