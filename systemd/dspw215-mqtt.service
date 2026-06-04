@@ -1,0 +1,31 @@
+# Home Assistant MQTT bridge for one DSP-W215 plug.
+#
+# Install:
+#   sudo cp systemd/dspw215-mqtt.service /etc/systemd/system/
+#   sudo cp systemd/dspw215-mqtt.env     /etc/dspw215-mqtt.env   # then edit secrets
+#   sudo systemctl enable --now dspw215-mqtt
+#
+# For multiple plugs, copy this unit to dspw215-mqtt-<name>.service with its own
+# EnvironmentFile, or use a systemd template unit.
+#
+# Adjust ExecStart to the path from `which dspw215` if it differs.
+
+[Unit]
+Description=dspw215 Home Assistant MQTT bridge
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/dspw215-mqtt.env
+ExecStart=/usr/local/bin/dspw215 mqtt
+Restart=always
+RestartSec=10
+# Hardening (optional)
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
